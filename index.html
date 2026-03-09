@@ -1,0 +1,3835 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Pendataan Kunjungan Lab UNISKA MAB</title>
+    
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== RESET & VARIABLES ==================== */
+        :root {
+            --primary: #0A4D7A;
+            --primary-dark: #083B5C;
+            --primary-light: #1A6B9F;
+            --secondary: #F6B024;
+            --secondary-dark: #E5A10B;
+            --success: #27ae60;
+            --success-dark: #219a52;
+            --danger: #dc3545;
+            --danger-dark: #c82333;
+            --dark: #2C3E50;
+            --gray: #7F8C8D;
+            --light: #F8FAFC;
+            --lighter: #FFFFFF;
+            --border: #E2E8F0;
+            --info: #17a2b8;
+            --info-dark: #138496;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--lighter);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* ==================== TYPOGRAPHY ==================== */
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+
+        .hero-subtitle {
+            color: #ffffff;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #4a5568;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .section-header h2 {
+            display: inline-block;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 i {
+            color: var(--secondary);
+            margin-right: 8px;
+            font-size: 1.8rem;
+        }
+
+        .underline {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 0 auto 1rem;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* ==================== BUTTONS ==================== */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(10, 77, 122, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 2px solid transparent;
+            width: auto;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(10, 77, 122, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 0.9rem 1.8rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-reset {
+            background: var(--gray);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .btn-reset:hover {
+            background: #95a5a6;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ==================== MODAL ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            animation: fadeInModal 0.4s ease;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: slideUpModal 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-small {
+            max-width: 400px;
+        }
+
+        @keyframes slideUpModal {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 24px 24px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .success-header {
+            background: linear-gradient(135deg, var(--success), var(--success-dark));
+        }
+
+        .modal-header h2 {
+            color: white;
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-header h2 i {
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+
+        .close {
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            line-height: 1;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .close:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .success-message {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .data-summary {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 16px;
+            margin: 1rem 0;
+            text-align: left;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .data-summary p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .data-summary i {
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        /* ==================== FORM STYLING ==================== */
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+            width: 100%;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+            width: 100%;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        label i {
+            color: var(--secondary);
+            font-size: 1rem;
+            width: 20px;
+        }
+
+        .required {
+            color: #e53e3e;
+            margin-left: 4px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(10, 77, 122, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(10, 77, 122, 0.1);
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230A4D7A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px;
+            padding-right: 2.5rem;
+        }
+
+        .terms-group {
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            padding: 1rem 1.2rem;
+            border-radius: 16px;
+            margin: 1.5rem 0 1rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: auto;
+            margin-top: 3px;
+            accent-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--success), var(--success-dark));
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px -5px rgba(39, 174, 96, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--success-dark), #1e8449);
+            transform: translateY(-2px);
+        }
+
+        .form-hint {
+            display: block;
+            margin-top: 0.3rem;
+            font-size: 0.75rem;
+            color: #718096;
+            font-style: italic;
+            padding-left: 0.5rem;
+        }
+
+        /* ==================== FITUR TUJUAN CERDAS ==================== */
+        .tujuan-input-container {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .tujuan-input-container input {
+            flex: 1;
+        }
+
+        .btn-save-tujuan {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--success), var(--success-dark));
+            color: white;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-save-tujuan:hover {
+            transform: scale(1.05);
+        }
+
+        .rekomendasi-panel {
+            margin-top: 10px;
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 12px;
+            border: 1px solid #e9ecef;
+            width: 100%;
+        }
+
+        .rekomendasi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .rekomendasi-header i {
+            color: var(--secondary);
+            margin-right: 6px;
+        }
+
+        .btn-clear-rekomendasi {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 5px 8px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-clear-rekomendasi:hover {
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        .rekomendasi-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .rekomendasi-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .rekomendasi-item:hover {
+            border-color: var(--secondary);
+        }
+
+        .rekomendasi-item .tujuan-text {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rekomendasi-item .tujuan-text i {
+            color: var(--secondary);
+            font-size: 0.8rem;
+        }
+
+        .rekomendasi-item .tujuan-actions {
+            display: flex;
+            gap: 4px;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .rekomendasi-item:hover .tujuan-actions {
+            opacity: 1;
+        }
+
+        .btn-pilih-rekomendasi, .btn-hapus-rekomendasi {
+            background: none;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-pilih-rekomendasi {
+            color: var(--success);
+        }
+
+        .btn-pilih-rekomendasi:hover {
+            background: rgba(39, 174, 96, 0.1);
+        }
+
+        .btn-hapus-rekomendasi {
+            color: #dc3545;
+        }
+
+        .btn-hapus-rekomendasi:hover {
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        .rekomendasi-empty {
+            text-align: center;
+            padding: 15px;
+            color: #6c757d;
+            font-style: italic;
+            font-size: 0.85rem;
+            background: white;
+            border-radius: 12px;
+            border: 1px dashed #dee2e6;
+        }
+
+        .badge-count {
+            background: var(--secondary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+            display: inline-block;
+        }
+
+        /* ==================== NAVBAR ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-image-container {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+        }
+
+        .logo-image {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .logo-text h3 {
+            font-size: 0.9rem;
+            margin: 0;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        .nav-link i {
+            color: var(--secondary);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 0;
+            padding: 80px 1rem 0;
+            background: linear-gradient(rgba(10, 77, 122, 0.8), rgba(8, 59, 92, 0.9)), url('Rektorat_New_hd.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.2) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 1rem;
+        }
+
+        .hero-title {
+            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, var(--secondary), #ffd966);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator a {
+            color: white;
+            font-size: 1.8rem;
+            opacity: 0.8;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* ==================== SECTIONS ==================== */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .bg-light {
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Profile Section */
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 100%;
+        }
+
+        .image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .lab-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 0.8rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .stat h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat p {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        /* Requirements Section */
+        .requirements-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .requirement-card {
+            background: white;
+            padding: 1.5rem 1rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .requirement-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .requirement-icon i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .requirement-card:hover .requirement-icon i {
+            animation: pulse 1s infinite;
+        }
+
+        .requirement-card ul {
+            list-style: none;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .requirement-card li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .requirement-card li::before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(10,77,122,0.05), rgba(246,176,36,0.05));
+            border-left: 4px solid var(--secondary);
+            padding: 1.2rem;
+            border-radius: 10px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .offline-info {
+            border-left-color: var(--success);
+        }
+
+        .info-box h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+        }
+
+        .info-box p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* Facilities Section */
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .facility-card {
+            background: white;
+            padding: 1.5rem 1rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .facility-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .facility-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .facility-icon i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .facility-card:hover .facility-icon i {
+            animation: pulse 1s infinite;
+        }
+
+        .facility-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .facility-card p {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Flow Section */
+        .flow-container {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .flow-step {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            padding: 1.2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .flow-step:hover {
+            transform: translateX(5px);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .step-number {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            margin-bottom: 0.3rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 1rem;
+        }
+
+        .step-content h3 i {
+            color: var(--secondary);
+        }
+
+        .step-content p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .cta-box {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 3rem 1.5rem;
+            border-radius: 30px;
+        }
+
+        .cta-box h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .cta-box p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-box .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .cta-box .btn-primary:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1.5fr;
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary);
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 35px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-img {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+        }
+
+        .footer-logo-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .footer-logo h3 {
+            color: white;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .footer-logo p {
+            color: var(--secondary);
+            font-size: 0.75rem;
+            margin: 0;
+        }
+
+        .footer-about {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .social-icons a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-info p, .hours-info p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .contact-info i, .hours-info i {
+            color: var(--secondary);
+            width: 18px;
+            margin-top: 2px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-bottom p {
+            color: rgba(255,255,255,0.6);
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .current-year {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        /* ==================== TOAST NOTIFICATION ==================== */
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            left: 20px;
+            background: var(--success);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            z-index: 10000;
+            max-width: 350px;
+            margin: 0 auto;
+            animation: slideInRight 0.3s ease, fadeOut 3s ease 2.7s forwards;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        /* ==================== ADMIN DASHBOARD STYLES ==================== */
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+
+        .card-header {
+            padding: 1rem;
+            border-radius: 10px 10px 0 0;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.25rem;
+        }
+
+        /* ==================== DASHBOARD ADMIN LEBAR ==================== */
+        #modalSuccess .modal-content.dashboard-large {
+            max-width: 1200px !important;
+            width: 95% !important;
+        }
+
+        .dashboard-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.8rem 1rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(10,77,122,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .dashboard-stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dashboard-stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .dashboard-stat-card h3 {
+            font-size: 2.2rem;
+            margin: 0;
+            color: white;
+        }
+
+        .dashboard-stat-card p {
+            margin: 0.3rem 0 0;
+            font-size: 1rem;
+            opacity: 0.9;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .dashboard-two-column {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .dashboard-card-header {
+            padding: 1.2rem 1.5rem;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-card-header.primary {
+            background: var(--primary);
+        }
+
+        .dashboard-card-header.success {
+            background: var(--success);
+        }
+
+        .dashboard-card-header h4 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .dashboard-card-body {
+            padding: 1rem;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .dashboard-list-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-list-item:hover {
+            background: #f8f9fa;
+        }
+
+        .dashboard-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .dashboard-badge.success {
+            background: var(--success);
+        }
+
+        .dashboard-export-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 2rem 0 1rem;
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Button improvements */
+        .btn-primary, .btn-secondary, .submit-btn, .btn-reset {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after, .btn-secondary::after, .submit-btn::after, .btn-reset::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::after, .btn-secondary:hover::after, .submit-btn:hover::after, .btn-reset:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 1024px) {
+            .facility-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .dashboard-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 60px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 60px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 2rem 1rem;
+                gap: 1.5rem;
+                transition: 0.3s ease;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-toggle {
+                display: block;
+            }
+            
+            .profile-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .requirements-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .facility-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .profile-stats {
+                gap: 0.5rem;
+            }
+            
+            .stat h3 {
+                font-size: 1.2rem;
+            }
+            
+            .stat p {
+                font-size: 0.7rem;
+            }
+            
+            .modal-header h2 {
+                font-size: 1.2rem;
+            }
+            
+            .modal-header h2 i {
+                font-size: 1.5rem;
+            }
+            
+            .dashboard-two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-export-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.5rem;
+            }
+            
+            .highlight {
+                font-size: 1.1rem;
+            }
+            
+            .modal-body {
+                padding: 1rem;
+            }
+            
+            .logo-text h3 {
+                font-size: 0.8rem;
+            }
+            
+            .flow-step {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+            
+            .step-number {
+                margin: 0 auto;
+            }
+            
+            .step-content h3 {
+                justify-content: center;
+            }
+            
+            .modal-content {
+                margin: 10px auto;
+            }
+            
+            .card-body {
+                padding: 1rem;
+            }
+            
+            #modalLoginMahasiswa .modal-body,
+            #modalLoginAdmin .modal-body {
+                padding: 1.5rem;
+            }
+            
+            .dashboard-stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==================== CUSTOM ALERT ANIMATION ==================== */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .custom-alert-show {
+            animation: fadeInModal 0.3s ease, shake 0.5s ease 0.3s;
+        }
+
+        #customAlertModal .modal-content {
+            transform-origin: center;
+            animation: slideUpModal 0.3s ease;
+        }
+
+        #customAlertModal .fa-exclamation-triangle {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Modal Form Pendataan -->
+<div id="modalForm" class="modal">
+    <div class="modal-content" style="max-width: 800px;">
+        <div class="modal-header">
+            <h2><i class="fas fa-clipboard-list"></i> Form Pendataan Kunjungan Lab</h2>
+            <span class="close" onclick="tutupForm()">&times;</span>
+        </div>
+        
+        <div class="modal-body">
+            <form id="kunjunganForm">
+                <!-- Baris 1: Jenis Pengaju + Nama Perguruan Tinggi -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jenis_pengaju">
+                            <i class="fas fa-user-graduate"></i> Jenis Pengaju <span class="required">*</span>
+                        </label>
+                        <select id="jenis_pengaju" name="jenis_pengaju" required>
+                            <option value="" disabled selected>Pilih jenis pengaju</option>
+                            <option value="mahasiswa_uniska">Mahasiswa UNISKA MAB</option>
+                            <option value="mahasiswa_umum">Mahasiswa Perguruan Tinggi Lain</option>
+                            <option value="organisasi_kampus">Organisasi Kemahasiswaan</option>
+                            <option value="peneliti">Peneliti/Dosen</option>
+                        </select>
+                        <small class="form-hint">Pilih sesuai status Anda saat ini</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="instansi">
+                            <i class="fas fa-university"></i> Nama Perguruan Tinggi <span class="required">*</span>
+                        </label>
+                        <input type="text" id="instansi" name="instansi" 
+                               placeholder="Contoh: UNISKA MAB, ULM, dll" 
+                               required>
+                        <small class="form-hint">Isi dengan nama perguruan tinggi asal</small>
+                    </div>
+                </div>
+
+                <!-- Baris 2: Nama Lengkap + NIM/NPM -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nama_lengkap">
+                            <i class="fas fa-user"></i> Nama Lengkap <span class="required">*</span>
+                        </label>
+                        <input type="text" id="nama_lengkap" name="nama_lengkap" 
+                               placeholder="Contoh: Muhammad Ali" 
+                               required>
+                        <small class="form-hint">Isi dengan nama lengkap sesuai KTM/KTP</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nim_npm">
+                            <i class="fas fa-id-card"></i> NIM/NPM <span class="required">*</span>
+                        </label>
+                        <input type="text" id="nim_npm" name="nim_npm" 
+                               placeholder="Contoh: 20.01.1234" 
+                               required>
+                    </div>
+                </div>
+                
+                <!-- Baris 3: Fakultas + Program Studi (DIUBAH) -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fakultas">
+                            <i class="fas fa-university"></i> Fakultas <span class="required">*</span>
+                        </label>
+                        <select id="fakultas" name="fakultas" required>
+                            <option value="" disabled selected>Pilih Fakultas</option>
+                            <option value="Fakultas Teknik Informasi">Fakultas Teknik</option>
+                            <option value="Fakultas Ilmu Sosial & Ilmu Politik">Fakultas Ilmu Sosial & Ilmu Politik</option>
+                            <option value="Pasca Sarjana">Pasca Sarjana</option>
+                            <option value="Fakultas Keguruan & Ilmu Pendidikan">Fakultas Keguruan & Ilmu Pendidikan</option>
+                            <option value="Fakultas Pertanian">Fakultas Pertanian</option>
+                            <option value="Fakultas Farmasi">Fakultas Farmasi</option>
+                            <option value="Fakultas Ekonomi">Fakultas Ekonomi</option>
+                            <option value="Fakultas Kesehatan Masyarakat">Fakultas Kesehatan Masyarakat</option>
+                            <option value="Fakultas Studi Islam">Fakultas Studi Islam</option>
+                            <option value="Fakultas Hukum">Fakultas Hukum</option>
+
+                        </select>
+                        <small class="form-hint">Pilih fakultas sesuai program studi</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="program_studi">
+                            <i class="fas fa-book"></i> Program Studi <span class="required">*</span>
+                        </label>
+                        <select id="program_studi" name="program_studi" required>
+                            <option value="" disabled selected>Pilih Program Studi</option>
+                        </select>
+                        <small class="form-hint">Pilih program studi sesuai fakultas</small>
+                    </div>
+                </div>
+                
+                <!-- Baris 4: Nomor WhatsApp + Tanggal Kunjungan -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="whatsapp">
+                            <i class="fab fa-whatsapp"></i> Nomor WhatsApp <span class="required">*</span>
+                        </label>
+                        <input type="text" id="whatsapp" name="whatsapp" 
+                               placeholder="0812-3456-7890" 
+                               required>
+                        <small class="form-hint">Nomor aktif yang bisa dihubungi</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tanggal_kunjungan">
+                            <i class="fas fa-calendar-alt"></i> Tanggal Kunjungan <span class="required">*</span>
+                        </label>
+                        <input type="date" id="tanggal_kunjungan" name="tanggal_kunjungan" required>
+                        <small class="form-hint">Tanggal kunjungan hari ini</small>
+                    </div>
+                </div>
+                
+                <!-- Baris 5: Tujuan Kunjungan (FULL WIDTH) -->
+                <div class="form-group full-width">
+                    <label for="tujuan">
+                        <i class="fas fa-clipboard-list"></i> Tujuan Kunjungan <span class="required">*</span>
+                    </label>
+                    <div class="tujuan-input-container">
+                        <input type="text" id="tujuan" name="tujuan" 
+                               placeholder="Ketik tujuan kunjungan" 
+                               list="tujuan-rekomendasi"
+                               autocomplete="off"
+                               required>
+                        <button type="button" class="btn-save-tujuan" id="simpanTujuanBtn" title="Simpan sebagai rekomendasi">
+                            <i class="fas fa-save"></i>
+                        </button>
+                    </div>
+                    
+                    <datalist id="tujuan-rekomendasi"></datalist>
+                    
+                    <div class="rekomendasi-panel" id="rekomendasiPanel">
+                        <div class="rekomendasi-header">
+                            <i class="fas fa-history"></i> Rekomendasi Tujuan Sebelumnya
+                            <span class="badge-count" id="rekomendasiCount">0 item</span>
+                            <button type="button" class="btn-clear-rekomendasi" id="clearRekomendasiBtn" title="Hapus semua rekomendasi">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                        <div class="rekomendasi-list" id="rekomendasiList">
+                            <div class="rekomendasi-empty">Belum ada rekomendasi. Ketik tujuan baru lalu klik tombol simpan.</div>
+                        </div>
+                    </div>
+                    
+                    <small class="form-hint">
+                        <i class="fas fa-info-circle"></i> 
+                        Tujuan akan otomatis tersimpan sebagai rekomendasi
+                    </small>
+                </div>
+                
+                <!-- Baris 6: Petugas Pendata (FULL WIDTH) -->
+                <div class="form-group full-width">
+                    <label for="petugas">
+                        <i class="fas fa-user-tie"></i> Petugas Pendata
+                    </label>
+                    <input type="text" id="petugas" name="petugas" 
+                           placeholder="Nama petugas lab (opsional)">
+                    <small class="form-hint">Diisi oleh petugas lab</small>
+                </div>
+                
+                <!-- Checkbox Persetujuan (FULL WIDTH) -->
+                <div class="form-group full-width terms-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="persetujuan" name="persetujuan" required>
+                        <span>Data yang diisi adalah benar dan valid</span>
+                    </label>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button type="button" class="btn-reset" onclick="resetForm()">
+                        <i class="fas fa-undo"></i> Reset
+                    </button>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> Simpan Data
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Data Tersimpan -->
+<div id="modalSuccess" class="modal">
+    <div class="modal-content modal-small">
+        <div class="modal-header success-header">
+            <h2><i class="fas fa-check-circle"></i> Data Tersimpan!</h2>
+            <span class="close" onclick="tutupSuccessModal()">&times;</span>
+        </div>
+        <div class="modal-body text-center">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <p class="success-message">Data kunjungan berhasil disimpan</p>
+            <div class="data-summary" id="dataSummary"></div>
+            <button class="btn-primary btn-block" onclick="tutupSuccessModal()">
+                <i class="fas fa-check"></i> OK
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Login Mahasiswa -->
+<div id="modalLoginMahasiswa" class="modal">
+    <div class="modal-content modal-small" style="border-radius: 30px; max-width: 800px;">
+        <div class="modal-header" style="background: linear-gradient(135deg, #27ae60, #219a52); border-radius: 30px 30px 0 0; padding: 2rem 1.5rem;">
+            <h2 style="font-size: 1.8rem;"><i class="fas fa-user-graduate"></i> Login Mahasiswa</h2>
+            <span class="close" onclick="tutupLoginMahasiswa()" style="color: white;">&times;</span>
+        </div>
+        <div class="modal-body" style="padding: 2rem;">
+            <div class="text-center mb-4">
+                <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #27ae60, #219a52); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 10px 20px rgba(39, 174, 96, 0.3);">
+                    <i class="fas fa-id-card" style="font-size: 3.5rem; color: white;"></i>
+                </div>
+                <h3 style="color: #2C3E50; margin-bottom: 0.5rem;">Selamat Datang Kembali</h3>
+                <p style="color: #7F8C8D;">Masukkan NIM/NPM untuk melihat riwayat kunjungan</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="login_npm" style="color: #27ae60; font-weight: 600;">
+                    <i class="fas fa-id-card"></i> NIM/NPM <span class="required">*</span>
+                </label>
+                <input type="text" id="login_npm" name="login_npm" 
+                       placeholder="Contoh: 20.01.1234" 
+                       style="border: 2px solid #e2e8f0; border-radius: 20px; padding: 1.2rem 1.5rem; font-size: 1.1rem;"
+                       required>
+                <small class="form-hint" style="margin-top: 0.5rem;">Masukkan NIM/NPM yang sudah terdaftar</small>
+            </div>
+            
+            <div class="action-buttons" style="flex-direction: column; gap: 15px; margin-top: 2rem;">
+                <button class="submit-btn" onclick="cekMahasiswa()" style="width: 100%; padding: 1.2rem; font-size: 1.1rem; border-radius: 50px; background: linear-gradient(135deg, #27ae60, #219a52);">
+                    <i class="fas fa-sign-in-alt"></i> Lanjutkan
+                </button>
+                <button class="btn-secondary" onclick="bukaFormDariLogin()" style="width: 100%; background: white; color: #27ae60; border: 2px solid #27ae60; padding: 1.2rem; border-radius: 50px; font-size: 1.1rem;">
+                    <i class="fas fa-user-plus"></i> Registrasi Baru
+                </button>
+            </div>
+            
+            <div class="text-center mt-4">
+                <small class="form-hint">
+                    <i class="fas fa-info-circle"></i> 
+                    Belum punya akun? Silakan registrasi terlebih dahulu
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Login Admin -->
+<div id="modalLoginAdmin" class="modal">
+    <div class="modal-content modal-small" style="border-radius: 30px; max-width: 800px;">
+        <div class="modal-header" style="background: linear-gradient(135deg, #0A4D7A, #083B5C); border-radius: 30px 30px 0 0; padding: 2rem 1.5rem;">
+            <h2 style="font-size: 1.8rem;"><i class="fas fa-user-tie"></i> Admin Login</h2>
+            <span class="close" onclick="tutupLoginAdmin()" style="color: white;">&times;</span>
+        </div>
+        <div class="modal-body" style="padding: 2rem;">
+            <div class="text-center mb-4">
+                <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #0A4D7A, #083B5C); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 10px 20px rgba(10, 77, 122, 0.3);">
+                    <i class="fas fa-lock" style="font-size: 3.5rem; color: #F6B024;"></i>
+                </div>
+                <h3 style="color: #2C3E50; margin-bottom: 0.5rem;">Akses Admin</h3>
+                <p style="color: #7F8C8D;">Masukkan kredensial untuk mengelola data</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="admin_username" style="color: #0A4D7A; font-weight: 600;">
+                    <i class="fas fa-user"></i> Username
+                </label>
+                <input type="text" id="admin_username" placeholder="Masukkan username"
+                       style="border: 2px solid #e2e8f0; border-radius: 20px; padding: 1.2rem 1.5rem; font-size: 1.1rem;">
+            </div>
+            
+            <div class="form-group">
+                <label for="admin_password" style="color: #0A4D7A; font-weight: 600;">
+                    <i class="fas fa-key"></i> Password
+                </label>
+                <input type="password" id="admin_password" placeholder="Masukkan password"
+                       style="border: 2px solid #e2e8f0; border-radius: 20px; padding: 1.2rem 1.5rem; font-size: 1.1rem;">
+            </div>
+            
+            <div class="action-buttons" style="flex-direction: column; margin-top: 2rem;">
+                <button class="btn-primary" onclick="loginAdmin()" style="width: 100%; padding: 1.2rem; font-size: 1.1rem; border-radius: 50px;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div class="text-center mt-3">
+                    <small class="form-hint" style="background: #f8f9fa; padding: 0.5rem 1rem; border-radius: 50px;">
+                        <i class="fas fa-info-circle"></i> Default: admin / admin123
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Alert Modal -->
+<div id="customAlertModal" class="modal">
+    <div class="modal-content modal-small" style="border-radius: 30px; max-width: 380px;">
+        <div class="modal-header" style="background: linear-gradient(135deg, #f39c12, #e67e22); border-radius: 30px 30px 0 0; padding: 1.5rem;">
+            <h2 style="font-size: 1.5rem; margin: 0;"><i class="fas fa-exclamation-triangle"></i> Konfirmasi</h2>
+            <span class="close" onclick="tutupCustomAlert()" style="color: white;">&times;</span>
+        </div>
+        <div class="modal-body text-center" style="padding: 2rem;">
+            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #f39c12, #e67e22); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 10px 20px rgba(243, 156, 18, 0.3);">
+                <i class="fas fa-question-circle" style="font-size: 3rem; color: white;"></i>
+            </div>
+            <p id="customAlertMessage" style="font-size: 1.1rem; color: #2C3E50; margin-bottom: 2rem; line-height: 1.6;"></p>
+            <div class="action-buttons" style="gap: 1rem; justify-content: center;">
+                <button id="customAlertConfirm" class="btn-primary" style="flex: 1; padding: 0.8rem; background: linear-gradient(135deg, #27ae60, #219a52);">
+                    <i class="fas fa-check"></i> Ya
+                </button>
+                <button id="customAlertCancel" class="btn-secondary" onclick="tutupCustomAlert()" style="flex: 1; background: white; color: #e67e22; border: 2px solid #e67e22;">
+                    <i class="fas fa-times"></i> Tidak
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Riwayat Mahasiswa -->
+<div id="modalRiwayat" class="modal">
+    <div class="modal-content" style="max-width: 900px; border-radius: 30px;">
+        <div class="modal-header" style="background: linear-gradient(135deg, #17a2b8, #138496); border-radius: 30px 30px 0 0; padding: 1.5rem 2rem;">
+            <h2 style="font-size: 1.8rem;"><i class="fas fa-history"></i> Riwayat Kunjungan</h2>
+            <span class="close" onclick="tutupRiwayat()" style="color: white;">&times;</span>
+        </div>
+        <div class="modal-body" style="padding: 2rem; background: #f8f9fa;">
+            <div id="riwayatContent"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Detail Kunjungan -->
+<div id="modalDetailKunjungan" class="modal">
+    <div class="modal-content modal-small" style="border-radius: 30px;">
+        <div class="modal-header" style="background: linear-gradient(135deg, #0A4D7A, #083B5C); border-radius: 30px 30px 0 0;">
+            <h2><i class="fas fa-info-circle"></i> Detail Kunjungan</h2>
+            <span class="close" onclick="tutupDetailKunjungan()">&times;</span>
+        </div>
+        <div class="modal-body" style="padding: 2rem;">
+            <div id="detailKunjunganContent"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <div class="logo-image-container">
+                <img src="Logo-uniska.png" alt="Logo UNISKA MAB" class="logo-image" onerror="this.src='https://via.placeholder.com/40x40/0A4D7A/FFFFFF?text=UNISKA'">
+            </div>
+            <div class="logo-text">
+                <h3>Universitas Islam Kalimantan <br>Muhammad Arsyad Al-Banjari</h3>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#profil" class="nav-link"><i class="fas fa-info-circle"></i> Profil</a></li>
+            <li><a href="#fasilitas" class="nav-link"><i class="fas fa-desktop"></i> Fasilitas</a></li>
+            <li><a href="#alur" class="nav-link"><i class="fas fa-list-ol"></i> Alur</a></li>
+            <li><a href="#" class="nav-link" onclick="bukaLoginMahasiswa()"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            <li><a href="#" class="nav-link" onclick="bukaLoginAdmin()"><i class="fas fa-user-cog"></i> Admin</a></li>
+        </ul>
+        
+        <div class="nav-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero" style="background: linear-gradient(rgba(10, 77, 122, 0.8), rgba(8, 59, 92, 0.9)), url('Rektorat_New_hd.jpg'); background-size: cover; background-position: center;">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div style="animation: fadeInUp 1s ease;">
+            <span class="highlight">Pendataan Kunjungan Lab</span>
+            <h1 class="hero-title">
+                Laboratorium Komputer<br>
+                UNISKA MAB
+            </h1>
+        </div>
+        <p class="hero-subtitle" style="animation: fadeInUp 1s ease 0.2s both;">Sistem pendataan untuk penggunaan di laboratorium</p>
+        <div class="hero-buttons" style="animation: fadeInUp 1s ease 0.4s both;">
+            <button class="btn-primary" onclick="bukaLoginMahasiswa()" style="background: white; color: #0A4D7A;">
+                <i class="fas fa-sign-in-alt"></i> Login Mahasiswa
+            </button>
+            <a href="#persyaratan" class="btn-secondary">
+                <i class="fas fa-list-check"></i> Persyaratan
+            </a>
+        </div>
+    </div>
+    
+    <div class="scroll-indicator">
+        <a href="#profil"><i class="fas fa-chevron-down"></i></a>
+    </div>
+</section>
+
+<!-- Profile Section -->
+<section id="profil" class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-graduation-cap"></i> Profil Laboratorium</h2>
+            <div class="underline"></div>
+        </div>
+        
+        <div class="profile-content">
+            <div class="profile-image">
+                <div class="image-container">
+                    <img src="Lab-Kom.jpeg" 
+                         alt="Laboratorium Komputer UNISKA MAB" 
+                         class="lab-image"
+                         onerror="this.src='https://via.placeholder.com/500x300/0A4D7A/FFFFFF?text=Laboratorium+Komputer'">
+                </div>
+            </div>
+            <div class="profile-text">
+                <p>
+                    <strong>Lab Komputer UNISKA MAB</strong> merupakan fasilitas pendukung pendidikan tinggi yang melayani pendataan kunjungan mahasiswa secara langsung.
+                </p>
+                <p>
+                    Sistem pendataan ini digunakan <strong>khusus di lingkungan laboratorium</strong> untuk mencatat kunjungan mahasiswa.
+                </p>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <h3>50+</h3>
+                        <p>Komputer Aktif</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Dukungan Teknis</p>
+                    </div>
+                    <div class="stat">
+                        <h3>WiFi</h3>
+                        <p>Internet Cepat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Persyaratan Section -->
+<section id="persyaratan" class="section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-clipboard-check"></i> Persyaratan Kunjungan</h2>
+            <div class="underline"></div>
+            <p class="section-subtitle">Persyaratan untuk pendataan di laboratorium</p>
+        </div>
+        
+        <div class="requirements-container">
+            <div class="requirement-card">
+                <div class="requirement-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>Peserta</h3>
+                <ul>
+                    <li>Mahasiswa UNISKA MAB</li>
+                    <li>Mahasiswa PTN Lain</li>
+                    <li>Organisasi kemahasiswaan</li>
+                    <li>Peneliti/Dosen</li>
+                </ul>
+            </div>
+            
+            <div class="requirement-card">
+                <div class="requirement-icon">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <h3>Dokumen</h3>
+                <ul>
+                    <li>KTM/Kartu Mahasiswa aktif</li>
+                    <li>Identitas penanggung jawab</li>
+                </ul>
+            </div>
+            
+            <div class="requirement-card">
+                <div class="requirement-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>Ketentuan</h3>
+                <ul>
+                    <li>Tidak merokok di dalam lab</li>
+                    <li>Tidak membuat keributan</li>
+                    <li>Tidak membawa makanan</li>
+                    <li>Jaga kebersihan</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="info-box offline-info">
+            <h4><i class="fas fa-database"></i> Informasi Sistem</h4>
+            <p>Sistem ini <strong>berjalan secara offline</strong> di laboratorium. Data disimpan secara lokal.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Facilities Section -->
+<section id="fasilitas" class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-tools"></i> Fasilitas Laboratorium</h2>
+            <div class="underline"></div>
+            <p class="section-subtitle">Fasilitas yang tersedia di laboratorium</p>
+        </div>
+        
+        <div class="facility-grid">
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-desktop"></i>
+                </div>
+                <h3>50+ Unit Komputer</h3>
+                <p>PC dengan spesifikasi untuk kebutuhan akademik</p>
+            </div>
+            
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Software Akademik</h3>
+                <p>Software pendukung pembelajaran</p>
+            </div>
+            
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-wifi"></i>
+                </div>
+                <h3>Internet</h3>
+                <p>Akses internet untuk riset</p>
+            </div>
+            
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-projector"></i>
+                </div>
+                <h3>Proyektor</h3>
+                <p>Untuk presentasi kelompok</p>
+            </div>
+            
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-print"></i>
+                </div>
+                <h3>Printer</h3>
+                <p>Fasilitas print akademik</p>
+            </div>
+            
+            <div class="facility-card">
+                <div class="facility-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>Teknisi Lab</h3>
+                <p>Dukungan teknis 24/7</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Flow Section -->
+<section id="alur" class="section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-road"></i> Alur Pendataan di Lab</h2>
+            <div class="underline"></div>
+            <p class="section-subtitle">Proses pendataan kunjungan di laboratorium</p>
+        </div>
+        
+        <div class="flow-container">
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3><i class="fas fa-id-card"></i> Login / Registrasi</h3>
+                    <p>Login dengan NIM atau registrasi jika baru pertama kali</p>
+                </div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3><i class="fas fa-edit"></i> Isi Tujuan Kunjungan</h3>
+                    <p>Masukkan tujuan kunjungan hari ini</p>
+                </div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3><i class="fas fa-check-circle"></i> Verifikasi Data</h3>
+                    <p>Periksa kembali data yang diinput</p>
+                </div>
+            </div>
+            
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3><i class="fas fa-flask"></i> Mulai Kegiatan</h3>
+                    <p>Data tersimpan, silakan memulai kegiatan di lab</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-box">
+            <h3><i class="fas fa-database"></i> Pendataan Mahasiswa Berkunjung</h3>
+            <p>Sistem digunakan khusus di Laboratorium Komputer UNISKA MAB</p>
+            <button class="btn-primary" onclick="bukaLoginMahasiswa()">
+                <i class="fas fa-sign-in-alt"></i> Login / Registrasi
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <div class="footer-logo">
+                <div class="footer-logo-img">
+                    <img src="Logo-uniska.png" alt="Logo UNISKA MAB" class="footer-logo-image" onerror="this.src='https://via.placeholder.com/40x40/0A4D7A/FFFFFF?text=U'">
+                </div>
+                <div>
+                    <h3>UNISKA MAB</h3>
+                    <p>Laboratorium Komputer</p>
+                </div>
+            </div>
+            <p class="footer-about">
+                Aplikasi pendataan untuk kunjungan laboratorium komputer.
+            </p>
+            <div class="social-icons">
+                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Kontak Laboratorium</h4>
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> Gedung Rektorat UNISKA</p>
+                <p><i class="fab fa-instagram"></i> @labkom.uniska</p>
+                <p><i class="fas fa-phone"></i> 085166676631</p>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Jam Layanan Lab</h4>
+            <div class="hours-info">
+                <p><strong>Senin - Kamis:</strong> 08:00 - 15:30</p>
+                <p><strong>Jumat:</strong> 08:00 - 11:30</p>
+                <p><strong>Sabtu:</strong> 08:00 - 15:30</p>
+                <p><strong>Minggu:</strong> Tutup</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>© <span class="current-year">2026</span> Lab Komputer UNISKA MAB</p>
+    </div>
+</footer>
+
+<script>
+// ==================== DATA PROGRAM STUDI ====================
+const dataProdi = {
+    "Fakultas Teknik Informasi": [
+        "Teknik Informatika",
+        "Sistem Informasi"
+    ],
+    "Fakultas Ilmu Sosial & Ilmu Politik": [
+        "Ilmu Komunikasi",
+        "Ilmu Administrasi Publik"
+    ],
+    "Pasca Sarjana": [
+        "Ilmu Komunikasi",
+        "Manajemen",
+        "Administrasi Publik",
+        "Peternakan"
+    ],
+    "Fakultas Keguruan & Ilmu Pendidikan": [
+        "Pendidikan Bahasa Inggris",
+        "Bimbingan & Konseling",
+        "Pendidikan Kimia",
+        "Pendidikan Olahraga"
+    ],
+    "Fakultas Pertanian": [
+        "Perternakan",
+        "Agribisnis"
+    ],
+    "Fakultas Farmasi": [
+        "Farmasi"
+    ],
+    "Fakultas Ekonomi": [
+        "Manajemen"
+    ],
+    "Fakultas Kesehatan Masyarakat": [
+        "Kesehatan Masyarakat"
+    ],
+    "Fakultas Studi Islam": [
+        "Hukum Ekonomi Syariah",
+        "Ekonomi Syariah",
+        "Pendidikan Guru Madrasah Ibtidaiyah"
+    ],
+    "Fakultas Hukum" : [
+        "Hukum"
+    ]
+};
+
+// ==================== FUNGSI UPDATE PROGRAM STUDI ====================
+function updateProgramStudi() {
+    const fakultasSelect = document.getElementById('fakultas');
+    const prodiSelect = document.getElementById('program_studi');
+    const fakultasTerpilih = fakultasSelect.value;
+    
+    // Reset prodi select
+    prodiSelect.innerHTML = '<option value="" disabled selected>Pilih Program Studi</option>';
+    
+    // Jika fakultas dipilih dan ada datanya
+    if (fakultasTerpilih && dataProdi[fakultasTerpilih]) {
+        dataProdi[fakultasTerpilih].forEach(prodi => {
+            const option = document.createElement('option');
+            option.value = prodi;
+            option.textContent = prodi;
+            prodiSelect.appendChild(option);
+        });
+    }
+}
+
+// ==================== MODAL FUNCTIONS ====================
+function bukaForm() {
+    document.getElementById("modalForm").style.display = "block";
+    document.body.style.overflow = "hidden";
+    setTodayDate();
+}
+
+function tutupForm() {
+    document.getElementById("modalForm").style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+function bukaSuccessModal() {
+    document.getElementById("modalSuccess").style.display = "block";
+}
+
+function tutupSuccessModal() {
+    document.getElementById("modalSuccess").style.display = "none";
+}
+
+function setTodayDate() {
+    const today = new Date();
+    const tanggalInput = document.getElementById('tanggal_kunjungan');
+    if (tanggalInput) {
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        tanggalInput.value = `${year}-${month}-${day}`;
+    }
+}
+
+// ==================== CORE APPLICATION ====================
+document.addEventListener('DOMContentLoaded', function() {
+    initFormHandler();
+    initWhatsAppFormatter();
+    initAutoFillUniska();
+    initCurrentYear();
+    initMobileNavigation();
+    initSmoothScrolling();
+    initTujuanCerdas();
+    initFakultasProdi(); // TAMBAHKAN INISIALISASI FITUR FAKULTAS-PRODI
+    
+    // Tambahkan event listener untuk login mahasiswa
+    const loginNpmInput = document.getElementById('login_npm');
+    if (loginNpmInput) {
+        loginNpmInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                cekMahasiswa();
+            }
+        });
+    }
+});
+
+// ==================== INISIALISASI FAKULTAS PRODI ====================
+function initFakultasProdi() {
+    const fakultasSelect = document.getElementById('fakultas');
+    if (fakultasSelect) {
+        fakultasSelect.addEventListener('change', updateProgramStudi);
+    }
+}
+
+// ==================== FORM HANDLER ====================
+function initFormHandler() {
+    const form = document.getElementById("kunjunganForm");
+    if (!form) return;
+    form.addEventListener("submit", handleFormSubmit);
+}
+
+function handleFormSubmit(e) {
+    e.preventDefault();
+    
+    const formData = getFormData();
+    
+    if (!validateForm(formData)) return;
+    
+    const savedData = processAndSaveData(formData);
+    showSuccessModal(savedData);
+}
+
+function getFormData() {
+    return {
+        jenisPengaju: document.getElementById("jenis_pengaju").value,
+        instansi: document.getElementById("instansi").value,
+        namaLengkap: document.getElementById("nama_lengkap").value,
+        nimNpm: document.getElementById("nim_npm").value,
+        programStudi: document.getElementById("program_studi").value,
+        fakultas: document.getElementById("fakultas") ? document.getElementById("fakultas").value : '',
+        whatsapp: document.getElementById("whatsapp").value,
+        tanggalKunjungan: document.getElementById("tanggal_kunjungan").value,
+        tujuan: document.getElementById("tujuan").value,
+        petugas: document.getElementById("petugas").value,
+        persetujuan: document.getElementById("persetujuan").checked
+    };
+}
+
+function validateForm(data) {
+    if (!data.jenisPengaju || !data.instansi || !data.namaLengkap || !data.nimNpm || 
+        !data.programStudi || !data.whatsapp || !data.tanggalKunjungan || !data.tujuan) {
+        showCustomAlert("Harap lengkapi semua field yang wajib diisi!", function() {});
+        return false;
+    }
+    
+    if (!data.persetujuan) {
+        showCustomAlert("Harap centang persetujuan data!", function() {});
+        return false;
+    }
+    
+    const whatsappClean = data.whatsapp.replace(/\D/g, '');
+    if (whatsappClean.length < 10 || whatsappClean.length > 15) {
+        showCustomAlert("Nomor WhatsApp tidak valid! Harus antara 10-15 digit.", function() {});
+        return false;
+    }
+    
+    return true;
+}
+
+// ==================== WHATSAPP FORMATTER ====================
+function initWhatsAppFormatter() {
+    const whatsappInput = document.getElementById('whatsapp');
+    if (!whatsappInput) return;
+    whatsappInput.addEventListener('input', formatWhatsApp);
+}
+
+function formatWhatsApp(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    
+    if (value.length > 15) {
+        value = value.substring(0, 15);
+    }
+    
+    if (value.length > 0) {
+        if (value.length <= 4) {
+            e.target.value = value;
+        } else if (value.length <= 8) {
+            e.target.value = value.substring(0, 4) + '-' + value.substring(4);
+        } else {
+            e.target.value = value.substring(0, 4) + '-' + value.substring(4, 8) + '-' + value.substring(8, 13);
+        }
+    } else {
+        e.target.value = '';
+    }
+}
+
+// ==================== DATA MAHASISWA (Registrasi) ====================
+function simpanDataMahasiswa(data) {
+    let mahasiswaList = JSON.parse(localStorage.getItem('mahasiswaLab')) || [];
+    
+    // Cek apakah NIM sudah terdaftar
+    const existingMahasiswa = mahasiswaList.find(m => {
+        const nimMahasiswa = m.nim || m.nimNpm || m.NIM || m.npm || '';
+        return nimMahasiswa.toString().toLowerCase() === data.nimNpm.toLowerCase();
+    });
+    
+    if (!existingMahasiswa) {
+        // Data mahasiswa baru
+        const mahasiswaBaru = {
+            nim: data.nimNpm,
+            nama: data.namaLengkap,
+            instansi: data.instansi,
+            programStudi: data.programStudi,
+            fakultas: data.fakultas || '',
+            whatsapp: data.whatsapp,
+            jenisPengaju: data.jenisPengaju,
+            pertamaKali: data.tanggal,
+            totalKunjungan: 1,
+            riwayatKunjungan: [{
+                tanggal: data.tanggal,
+                tanggalRaw: data.tanggalKunjungan,
+                tujuan: data.tujuan,
+                petugas: data.petugas || '-',
+                waktu: data.waktu
+            }]
+        };
+        
+        mahasiswaList.push(mahasiswaBaru);
+    } else {
+        // Update data mahasiswa existing
+        existingMahasiswa.totalKunjungan += 1;
+        existingMahasiswa.riwayatKunjungan.push({
+            tanggal: data.tanggal,
+            tanggalRaw: data.tanggalKunjungan,
+            tujuan: data.tujuan,
+            petugas: data.petugas || '-',
+            waktu: data.waktu
+        });
+        
+        // Update data terbaru
+        existingMahasiswa.nama = data.namaLengkap;
+        existingMahasiswa.instansi = data.instansi;
+        existingMahasiswa.programStudi = data.programStudi;
+        existingMahasiswa.fakultas = data.fakultas || existingMahasiswa.fakultas;
+        existingMahasiswa.whatsapp = data.whatsapp;
+    }
+    
+    localStorage.setItem('mahasiswaLab', JSON.stringify(mahasiswaList));
+    return mahasiswaList;
+}
+
+// ==================== FUNGSI BARU UNTUK SIMPAN KE MYSQL ====================
+async function simpanKeMySQL(dataKunjungan) {
+    try {
+        const response = await fetch('simpan_kunjungan.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(dataKunjungan)
+        });
+        
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+            console.log('Data tersimpan di MySQL:', result);
+            showToast('Data tersimpan di database', 'database', 'success');
+            return true;
+        } else {
+            console.error('Gagal simpan:', result.message);
+            showToast('Gagal simpan ke database, pakai backup lokal', 'exclamation-triangle', 'warning');
+            return false;
+        }
+    } catch (error) {
+        console.error('Error koneksi ke server:', error);
+        showToast('Gagal konek server, pakai backup lokal', 'exclamation-triangle', 'warning');
+        return false;
+    }
+}
+
+// ==================== FUNGSI UNTUK AMBIL DATA DARI MYSQL ====================
+async function ambilDataDariMySQL() {
+    try {
+        // Ambil data kunjungan
+        const responseKunjungan = await fetch('get_data.php?action=kunjungan');
+        const kunjungan = await responseKunjungan.json();
+        
+        // Ambil data mahasiswa
+        const responseMahasiswa = await fetch('get_data.php?action=mahasiswa');
+        const mahasiswa = await responseMahasiswa.json();
+        
+        return { kunjungan, mahasiswa };
+    } catch (error) {
+        console.error('Gagal ambil dari MySQL, pakai localStorage:', error);
+        // Fallback ke localStorage
+        return {
+            kunjungan: JSON.parse(localStorage.getItem('kunjunganLab')) || [],
+            mahasiswa: JSON.parse(localStorage.getItem('mahasiswaLab')) || []
+        };
+    }
+}
+
+// ==================== MODIFIKASI FUNGSI processAndSaveData ====================
+function processAndSaveData(data) {
+    const whatsappClean = data.whatsapp.replace(/\D/g, '');
+    
+    const jenisPengajuSelect = document.getElementById("jenis_pengaju");
+    const jenisPengajuText = jenisPengajuSelect.options[jenisPengajuSelect.selectedIndex].text;
+    
+    const tanggal = new Date(data.tanggalKunjungan);
+    const tanggalFormatted = tanggal.toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+    
+    const dataKunjungan = {
+        jenisPengaju: jenisPengajuText,
+        instansi: data.instansi,
+        namaLengkap: data.namaLengkap,
+        nimNpm: data.nimNpm,
+        programStudi: data.programStudi,
+        fakultas: data.fakultas || '',
+        whatsapp: whatsappClean,
+        tanggalKunjungan: data.tanggalKunjungan,
+        tujuan: data.tujuan,
+        petugas: data.petugas || '-'
+    };
+    
+    // KIRIM KE MYSQL (background, tidak nunggu)
+    simpanKeMySQL(dataKunjungan);
+    
+    // TETAP SIMPAN KE LOCALSTORAGE SEBAGAI BACKUP
+    let kunjunganList = JSON.parse(localStorage.getItem('kunjunganLab')) || [];
+    kunjunganList.push({
+        ...dataKunjungan,
+        tanggal: tanggalFormatted,
+        waktu: new Date().toLocaleString('id-ID')
+    });
+    localStorage.setItem('kunjunganLab', JSON.stringify(kunjunganList));
+    
+    // Simpan ke data mahasiswa (registrasi) - backup lokal
+    simpanDataMahasiswa({
+        ...dataKunjungan,
+        tanggal: tanggalFormatted,
+        waktu: new Date().toLocaleString('id-ID')
+    });
+    
+    showSuccessModal({
+        ...dataKunjungan,
+        tanggal: tanggalFormatted
+    });
+    
+    return dataKunjungan;
+}
+
+function showSuccessModal(data) {
+    const dataSummary = document.getElementById('dataSummary');
+    if (dataSummary) {
+        dataSummary.innerHTML = `
+            <p><i class="fas fa-user-graduate"></i> <strong>Jenis:</strong> ${data.jenisPengaju}</p>
+            <p><i class="fas fa-university"></i> <strong>Instansi:</strong> ${data.instansi}</p>
+            <p><i class="fas fa-user"></i> <strong>Nama:</strong> ${data.namaLengkap}</p>
+            <p><i class="fas fa-id-card"></i> <strong>NIM:</strong> ${data.nimNpm}</p>
+            <p><i class="fas fa-book"></i> <strong>Prodi:</strong> ${data.programStudi}</p>
+            <p><i class="fas fa-university"></i> <strong>Fakultas:</strong> ${data.fakultas || '-'}</p>
+            <p><i class="fas fa-calendar-alt"></i> <strong>Tanggal:</strong> ${data.tanggal}</p>
+            <p><i class="fas fa-clipboard-list"></i> <strong>Tujuan:</strong> ${data.tujuan}</p>
+            ${data.petugas !== '-' ? `<p><i class="fas fa-user-tie"></i> <strong>Petugas:</strong> ${data.petugas}</p>` : ''}
+        `;
+    }
+    
+    tutupForm();
+    bukaSuccessModal();
+    
+    setTimeout(() => {
+        document.getElementById("kunjunganForm").reset();
+        setTodayDate();
+    }, 100);
+}
+
+// ==================== AUTO-FILL UNISKA ====================
+function initAutoFillUniska() {
+    const jenisPengajuSelect = document.getElementById('jenis_pengaju');
+    const instansiInput = document.getElementById('instansi');
+    
+    if (!jenisPengajuSelect || !instansiInput) return;
+    
+    jenisPengajuSelect.addEventListener('change', function() {
+        if (this.value === 'mahasiswa_uniska') {
+            instansiInput.value = 'UNISKA MAB';
+        }
+    });
+}
+
+// ==================== CURRENT YEAR ====================
+function initCurrentYear() {
+    const currentYear = new Date().getFullYear();
+    document.querySelectorAll('.current-year').forEach(el => {
+        el.textContent = currentYear;
+    });
+}
+
+// ==================== MOBILE NAVIGATION ====================
+function initMobileNavigation() {
+    const navToggle = document.querySelector('.nav-toggle');
+    const navMenu = document.querySelector('.nav-menu');
+    
+    if (!navToggle || !navMenu) return;
+    
+    navToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        navToggle.innerHTML = navMenu.classList.contains('active') 
+            ? '<i class="fas fa-times"></i>' 
+            : '<i class="fas fa-bars"></i>';
+    });
+    
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+    });
+}
+
+// ==================== SMOOTH SCROLLING ====================
+function initSmoothScrolling() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            if (this.getAttribute('href') === '#' && this.onclick) return;
+            
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+}
+
+// ==================== NAVBAR SCROLL EFFECT ====================
+window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (navbar) {
+        navbar.style.padding = window.scrollY > 100 ? '0.5rem 0' : '0.8rem 0';
+        navbar.style.boxShadow = window.scrollY > 100 
+            ? '0 5px 20px rgba(0, 0, 0, 0.1)' 
+            : '0 5px 15px rgba(0, 0, 0, 0.1)';
+    }
+    updateActiveNavLink();
+});
+
+function updateActiveNavLink() {
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    let current = '';
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (window.scrollY >= (sectionTop - 150)) {
+            current = section.getAttribute('id');
+        }
+    });
+    
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+        }
+    });
+}
+
+// ==================== MODAL CLICK OUTSIDE ====================
+window.onclick = function(event) {
+    const modalForm = document.getElementById("modalForm");
+    const modalSuccess = document.getElementById("modalSuccess");
+    const modalLoginMahasiswa = document.getElementById("modalLoginMahasiswa");
+    const modalLoginAdmin = document.getElementById("modalLoginAdmin");
+    const modalRiwayat = document.getElementById("modalRiwayat");
+    const modalDetail = document.getElementById("modalDetailKunjungan");
+    const modalCustomAlert = document.getElementById("customAlertModal");
+    
+    if (event.target == modalForm) {
+        tutupForm();
+    }
+    if (event.target == modalSuccess) {
+        tutupSuccessModal();
+    }
+    if (event.target == modalLoginMahasiswa) {
+        tutupLoginMahasiswa();
+    }
+    if (event.target == modalLoginAdmin) {
+        tutupLoginAdmin();
+    }
+    if (event.target == modalRiwayat) {
+        tutupRiwayat();
+    }
+    if (event.target == modalDetail) {
+        tutupDetailKunjungan();
+    }
+    if (event.target == modalCustomAlert) {
+        tutupCustomAlert();
+    }
+};
+
+// ==================== DATA MANAGEMENT FUNCTIONS ====================
+function lihatDataTersimpan() {
+    const kunjunganList = JSON.parse(localStorage.getItem('kunjunganLab')) || [];
+    console.log('Total data tersimpan:', kunjunganList.length);
+    console.log('Detail data:', kunjunganList);
+    showCustomAlert(`Total data tersimpan: ${kunjunganList.length} kunjungan`, function() {
+        console.log('Detail lengkap:', kunjunganList);
+    });
+}
+
+function resetSemuaData() {
+    showCustomAlert(
+        "<strong>PERHATIAN!</strong><br>Semua data akan dihapus permanen.<br>Yakin ingin melanjutkan?",
+        function() {
+            localStorage.removeItem('kunjunganLab');
+            localStorage.removeItem('mahasiswaLab');
+            localStorage.removeItem('rekomendasiTujuanLab');
+            showToast("Semua data telah dihapus", "trash-alt", "warning");
+        }
+    );
+}
+
+// ==================== FITUR TUJUAN KUNJUNGAN CERDAS ====================
+function initTujuanCerdas() {
+    let rekomendasiTujuan = loadRekomendasiTujuan();
+    
+    const elements = {
+        tujuanInput: document.getElementById('tujuan'),
+        rekomendasiList: document.getElementById('rekomendasiList'),
+        simpanTujuanBtn: document.getElementById('simpanTujuanBtn'),
+        clearRekomendasiBtn: document.getElementById('clearRekomendasiBtn'),
+        datalist: document.getElementById('tujuan-rekomendasi')
+    };
+    
+    if (!elements.tujuanInput) return;
+    
+    setupTujuanEventListeners(elements, rekomendasiTujuan);
+    updateRekomendasiList(elements, rekomendasiTujuan);
+    
+    console.log('Fitur Tujuan Cerdas siap! Total rekomendasi:', rekomendasiTujuan.length);
+}
+
+function loadRekomendasiTujuan() {
+    let rekomendasi = JSON.parse(localStorage.getItem('rekomendasiTujuanLab')) || [];
+    
+    if (rekomendasi.length === 0) {
+        rekomendasi = [
+            "Peminjaman Komputer",
+            "Praktikum Mata Kuliah",
+            "Workshop/Pelatihan",
+            "Pembuatan Video"
+        ];
+        localStorage.setItem('rekomendasiTujuanLab', JSON.stringify(rekomendasi));
+    }
+    
+    return rekomendasi;
+}
+
+function setupTujuanEventListeners(elements, rekomendasiTujuan) {
+    const { tujuanInput, simpanTujuanBtn, clearRekomendasiBtn } = elements;
+    
+    if (simpanTujuanBtn) {
+        simpanTujuanBtn.addEventListener('click', () => {
+            handleSimpanTujuan(tujuanInput, rekomendasiTujuan, elements);
+        });
+    }
+    
+    if (clearRekomendasiBtn) {
+        clearRekomendasiBtn.addEventListener('click', () => {
+            handleClearRekomendasi(rekomendasiTujuan, elements);
+        });
+    }
+    
+    if (tujuanInput) {
+        tujuanInput.addEventListener('dblclick', () => {
+            const panel = document.getElementById('rekomendasiPanel');
+            if (panel) {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                panel.style.backgroundColor = '#fff3cd';
+                setTimeout(() => panel.style.backgroundColor = '', 1000);
+            }
+        });
+        
+        tujuanInput.addEventListener('blur', function() {
+            let value = this.value.trim();
+            if (value) {
+                this.value = value.charAt(0).toUpperCase() + value.slice(1);
+            }
+        });
+    }
+}
+
+function handleSimpanTujuan(tujuanInput, rekomendasiTujuan, elements) {
+    const tujuanBaru = tujuanInput.value.trim();
+    
+    if (!tujuanBaru) {
+        showCustomAlert('Tidak ada tujuan yang diinput!', function() {});
+        return;
+    }
+    
+    if (rekomendasiTujuan.includes(tujuanBaru)) {
+        showToast('Tujuan sudah ada di rekomendasi', 'info-circle', 'info');
+        return;
+    }
+    
+    rekomendasiTujuan.push(tujuanBaru);
+    rekomendasiTujuan.sort((a, b) => a.localeCompare(b));
+    localStorage.setItem('rekomendasiTujuanLab', JSON.stringify(rekomendasiTujuan));
+    
+    updateRekomendasiList(elements, rekomendasiTujuan);
+    showToast(`"${tujuanBaru}" ditambahkan ke rekomendasi`, 'save', 'success');
+}
+
+function handleClearRekomendasi(rekomendasiTujuan, elements) {
+    if (rekomendasiTujuan.length === 0) {
+        showCustomAlert("Tidak ada rekomendasi untuk dihapus", function() {});
+        return;
+    }
+    
+    showCustomAlert(
+        "Hapus SEMUA rekomendasi tujuan?<br>Tindakan ini tidak dapat dibatalkan!",
+        function() {
+            rekomendasiTujuan.length = 0;
+            localStorage.setItem('rekomendasiTujuanLab', JSON.stringify(rekomendasiTujuan));
+            updateRekomendasiList(elements, rekomendasiTujuan);
+            showToast('Semua rekomendasi dihapus', 'trash-alt', 'warning');
+        }
+    );
+}
+
+function updateRekomendasiList(elements, rekomendasiTujuan) {
+    const { rekomendasiList, datalist } = elements;
+    
+    if (datalist) {
+        datalist.innerHTML = '';
+        rekomendasiTujuan.forEach(tujuan => {
+            const option = document.createElement('option');
+            option.value = tujuan;
+            datalist.appendChild(option);
+        });
+    }
+    
+    if (rekomendasiList) {
+        if (rekomendasiTujuan.length === 0) {
+            rekomendasiList.innerHTML = '<div class="rekomendasi-empty">Belum ada rekomendasi. Ketik tujuan baru lalu klik tombol simpan.</div>';
+            return;
+        }
+        
+        rekomendasiList.innerHTML = '';
+        rekomendasiTujuan.forEach((tujuan, index) => {
+            const item = document.createElement('div');
+            item.className = 'rekomendasi-item';
+            item.innerHTML = `
+                <div class="tujuan-text" onclick="pilihTujuan('${tujuan.replace(/'/g, "\\'")}')">
+                    <i class="fas fa-history"></i>
+                    ${tujuan}
+                </div>
+                <div class="tujuan-actions">
+                    <button type="button" class="btn-pilih-rekomendasi" onclick="pilihTujuan('${tujuan.replace(/'/g, "\\'")}')" title="Pilih tujuan ini">
+                        <i class="fas fa-check"></i>
+                    </button>
+                    <button type="button" class="btn-hapus-rekomendasi" onclick="hapusRekomendasi(${index})" title="Hapus dari rekomendasi">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            rekomendasiList.appendChild(item);
+        });
+        
+        updateRekomendasiBadge(rekomendasiTujuan.length);
+    }
+}
+
+function updateRekomendasiBadge(jumlah) {
+    const badge = document.getElementById('rekomendasiCount');
+    if (badge) {
+        badge.textContent = `${jumlah} item`;
+    }
+}
+
+// ==================== GLOBAL FUNCTIONS ====================
+window.pilihTujuan = function(tujuan) {
+    const tujuanInput = document.getElementById('tujuan');
+    if (tujuanInput) {
+        tujuanInput.value = tujuan;
+        showToast(`Tujuan dipilih: ${tujuan}`, 'check', 'success');
+        
+        tujuanInput.style.backgroundColor = '#e8f5e9';
+        setTimeout(() => tujuanInput.style.backgroundColor = '', 500);
+    }
+};
+
+window.hapusRekomendasi = function(index) {
+    showCustomAlert(
+        "Hapus rekomendasi ini?",
+        function() {
+            let rekomendasi = JSON.parse(localStorage.getItem('rekomendasiTujuanLab')) || [];
+            rekomendasi.splice(index, 1);
+            localStorage.setItem('rekomendasiTujuanLab', JSON.stringify(rekomendasi));
+            
+            const elements = {
+                rekomendasiList: document.getElementById('rekomendasiList'),
+                datalist: document.getElementById('tujuan-rekomendasi')
+            };
+            
+            updateRekomendasiList(elements, rekomendasi);
+            showToast('Rekomendasi dihapus', 'trash', 'warning');
+        }
+    );
+};
+
+// ==================== LOGIN MAHASISWA ====================
+function bukaLoginMahasiswa() {
+    document.getElementById("modalLoginMahasiswa").style.display = "block";
+    document.body.style.overflow = "hidden";
+    document.getElementById("login_npm").focus();
+}
+
+function tutupLoginMahasiswa() {
+    document.getElementById("modalLoginMahasiswa").style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+function bukaFormDariLogin() {
+    tutupLoginMahasiswa();
+    
+    setTimeout(() => {
+        bukaForm();
+    }, 100);
+}
+
+function cekMahasiswa() {
+    const npm = document.getElementById("login_npm").value.trim();
+    
+    if (!npm) {
+        showCustomAlert("Masukkan NIM/NPM terlebih dahulu!", function() {
+            document.getElementById("login_npm").focus();
+        });
+        return;
+    }
+    
+    // Ambil data mahasiswa dari localStorage
+    const mahasiswaList = JSON.parse(localStorage.getItem('mahasiswaLab')) || [];
+    
+    // Cari mahasiswa dengan NIM
+    const mahasiswa = mahasiswaList.find(m => {
+        const nimMahasiswa = m.nim || m.nimNpm || m.NIM || m.npm || '';
+        return nimMahasiswa.toString().toLowerCase() === npm.toLowerCase();
+    });
+    
+    if (mahasiswa) {
+        // Mahasiswa ditemukan
+        showToast(`Selamat datang kembali, ${mahasiswa.nama || mahasiswa.namaLengkap}!`, "check-circle", "success");
+        tampilkanRiwayatMahasiswa(mahasiswa);
+        tutupLoginMahasiswa();
+    } else {
+        // Mahasiswa tidak ditemukan
+        showCustomAlert(
+            "NIM/NPM <strong>" + npm + "</strong> belum terdaftar.<br>Apakah Anda ingin melakukan registrasi?",
+            function() {
+                tutupLoginMahasiswa();
+                setTimeout(() => {
+                    bukaForm();
+                    document.getElementById("nim_npm").value = npm;
+                    document.getElementById("nim_npm").focus();
+                    showToast("Silakan lengkapi data registrasi", "info-circle", "info");
+                }, 100);
+            }
+        );
+    }
+}
+
+// ==================== TAMPILKAN RIWAYAT MAHASISWA ====================
+function tampilkanRiwayatMahasiswa(mahasiswa) {
+    const riwayatContent = document.getElementById("riwayatContent");
+    
+    // Normalisasi data mahasiswa
+    const dataMahasiswa = {
+        nim: mahasiswa.nim || mahasiswa.nimNpm || mahasiswa.NIM || '-',
+        nama: mahasiswa.nama || mahasiswa.namaLengkap || '-',
+        instansi: mahasiswa.instansi || '-',
+        programStudi: mahasiswa.programStudi || mahasiswa.prodi || '-',
+        fakultas: mahasiswa.fakultas || '-',
+        whatsapp: mahasiswa.whatsapp || '-',
+        jenisPengaju: mahasiswa.jenisPengaju || '-',
+        pertamaKali: mahasiswa.pertamaKali || mahasiswa.tanggalRegistrasi || '-',
+        totalKunjungan: mahasiswa.totalKunjungan || (mahasiswa.riwayatKunjungan ? mahasiswa.riwayatKunjungan.length : 0) || 0,
+        riwayatKunjungan: mahasiswa.riwayatKunjungan || []
+    };
+    
+    // Urutkan riwayat dari terbaru ke terlama
+    const riwayatTerurut = [...dataMahasiswa.riwayatKunjungan].reverse();
+    
+    let html = `
+        <div class="card mb-4" style="border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 20px; overflow: hidden;">
+            <div class="card-header" style="background: linear-gradient(135deg, #27ae60, #219a52); color: white; padding: 1.5rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="width: 60px; height: 60px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-user-graduate" style="font-size: 2rem;"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1" style="color: white; font-size: 1.3rem;">${dataMahasiswa.nama}</h4>
+                        <p style="color: rgba(255,255,255,0.9); margin: 0; font-size: 0.9rem;">
+                            <i class="fas fa-id-card"></i> ${dataMahasiswa.nim}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body" style="padding: 1.5rem; background: #f8f9fa;">
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                    <div style="background: white; padding: 1rem; border-radius: 15px; text-align: center;">
+                        <i class="fas fa-university" style="color: #27ae60; font-size: 1.2rem;"></i>
+                        <p style="margin: 0.3rem 0 0; font-size: 0.85rem; color: #666;">Instansi</p>
+                        <p style="margin: 0; font-weight: 600; font-size: 0.9rem;">${dataMahasiswa.instansi}</p>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 15px; text-align: center;">
+                        <i class="fas fa-book" style="color: #27ae60; font-size: 1.2rem;"></i>
+                        <p style="margin: 0.3rem 0 0; font-size: 0.85rem; color: #666;">Program Studi</p>
+                        <p style="margin: 0; font-weight: 600; font-size: 0.9rem;">${dataMahasiswa.programStudi}</p>
+                    </div>
+                </div>
+                
+                <div style="background: white; padding: 1rem; border-radius: 15px; margin-bottom: 1rem;">
+                    <p style="margin-bottom: 0.5rem;">
+                        <i class="fas fa-university" style="color: #27ae60; width: 20px;"></i> 
+                        <strong>Fakultas:</strong> ${dataMahasiswa.fakultas}
+                    </p>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; background: white; padding: 1rem; border-radius: 15px; margin-bottom: 1rem;">
+                    <div>
+                        <p style="margin: 0; font-size: 0.85rem; color: #666;">Total Kunjungan</p>
+                        <p style="margin: 0; font-size: 1.5rem; font-weight: 700; color: #27ae60;">${dataMahasiswa.totalKunjungan}</p>
+                    </div>
+                    <div>
+                        <p style="margin: 0; font-size: 0.85rem; color: #666;">Pertama Kunjungan</p>
+                        <p style="margin: 0; font-size: 0.9rem; font-weight: 500;">${dataMahasiswa.pertamaKali}</p>
+                    </div>
+                    <div>
+                        <p style="margin: 0; font-size: 0.85rem; color: #666;">WhatsApp</p>
+                        <p style="margin: 0; font-size: 0.9rem; font-weight: 500;">${dataMahasiswa.whatsapp}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" style="border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 20px; overflow: hidden;">
+            <div class="card-header" style="background: linear-gradient(135deg, #0A4D7A, #083B5C); color: white; padding: 1rem 1.5rem;">
+                <h5 class="mb-0" style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-history"></i> 
+                    Riwayat Kunjungan (${dataMahasiswa.totalKunjungan})
+                </h5>
+            </div>
+            <div class="card-body" style="padding: 1.5rem; max-height: 400px; overflow-y: auto;">
+    `;
+    
+    if (riwayatTerurut.length === 0) {
+        html += `
+            <div style="text-align: center; padding: 3rem;">
+                <i class="fas fa-calendar-times" style="font-size: 4rem; color: #ccc;"></i>
+                <p style="margin-top: 1rem; color: #666;">Belum ada riwayat kunjungan</p>
+            </div>
+        `;
+    } else {
+        riwayatTerurut.forEach((item, index) => {
+            const isTerbaru = index === 0;
+            html += `
+                <div style="background: ${isTerbaru ? '#fff3cd' : 'white'}; padding: 1.2rem; border-radius: 15px; margin-bottom: 1rem; border: 1px solid ${isTerbaru ? '#ffeeba' : '#e9ecef'};">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                        <span style="background: ${isTerbaru ? '#27ae60' : '#6c757d'}; color: white; padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600;">
+                            ${isTerbaru ? 'Kunjungan Terbaru' : `Kunjungan #${riwayatTerurut.length - index}`}
+                        </span>
+                        <small style="color: #666;">
+                            <i class="fas fa-clock"></i> ${item.waktu || item.tanggal}
+                        </small>
+                    </div>
+                    
+                    <div style="margin-top: 0.8rem;">
+                        <p style="margin-bottom: 0.3rem;">
+                            <i class="fas fa-calendar-alt" style="color: #0A4D7A;"></i> 
+                            <strong>Tanggal:</strong> ${item.tanggal}
+                        </p>
+                        <p style="margin-bottom: 0.3rem;">
+                            <i class="fas fa-clipboard-list" style="color: #F6B024;"></i> 
+                            <strong>Tujuan:</strong> ${item.tujuan}
+                        </p>
+                        ${item.petugas && item.petugas !== '-' ? `
+                        <p style="margin-bottom: 0;">
+                            <i class="fas fa-user-tie" style="color: #6c757d;"></i> 
+                            <strong>Petugas:</strong> ${item.petugas}
+                        </p>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        });
+    }
+    
+    html += `
+            </div>
+        </div>
+        
+        <div class="action-buttons" style="margin-top: 2rem; gap: 1rem;">
+            <button class="btn-primary" onclick="bukaFormDenganData('${dataMahasiswa.nim}')" style="flex: 2; padding: 1rem; font-size: 1rem;">
+                <i class="fas fa-pencil-alt"></i> Input Kunjungan Baru
+            </button>
+            <button class="btn-secondary" onclick="tutupRiwayat()" style="flex: 1; padding: 1rem; background: white; color: #6c757d; border: 2px solid #6c757d;">
+                <i class="fas fa-times"></i> Tutup
+            </button>
+        </div>
+    `;
+    
+    riwayatContent.innerHTML = html;
+    document.getElementById("modalRiwayat").style.display = "block";
+    document.body.style.overflow = "hidden";
+}
+
+function bukaFormDenganData(nim) {
+    tutupRiwayat();
+    
+    const mahasiswaList = JSON.parse(localStorage.getItem('mahasiswaLab')) || [];
+    const mahasiswa = mahasiswaList.find(m => {
+        const nimMahasiswa = m.nim || m.nimNpm || m.NIM || m.npm || '';
+        return nimMahasiswa.toString() === nim;
+    });
+    
+    if (mahasiswa) {
+        bukaForm();
+        
+        setTimeout(() => {
+            const jenisSelect = document.getElementById("jenis_pengaju");
+            for (let i = 0; i < jenisSelect.options.length; i++) {
+                if (jenisSelect.options[i].text === mahasiswa.jenisPengaju) {
+                    jenisSelect.selectedIndex = i;
+                    break;
+                }
+            }
+            
+            document.getElementById("instansi").value = mahasiswa.instansi || '';
+            document.getElementById("nama_lengkap").value = mahasiswa.nama || mahasiswa.namaLengkap || '';
+            document.getElementById("nim_npm").value = nim;
+            
+            // Set fakultas
+            const fakultasSelect = document.getElementById("fakultas");
+            if (fakultasSelect && mahasiswa.fakultas) {
+                for (let i = 0; i < fakultasSelect.options.length; i++) {
+                    if (fakultasSelect.options[i].value === mahasiswa.fakultas) {
+                        fakultasSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+                // Update prodi berdasarkan fakultas
+                updateProgramStudi();
+                
+                // Set prodi setelah opsi tersedia
+                setTimeout(() => {
+                    const prodiSelect = document.getElementById("program_studi");
+                    for (let i = 0; i < prodiSelect.options.length; i++) {
+                        if (prodiSelect.options[i].value === mahasiswa.programStudi) {
+                            prodiSelect.selectedIndex = i;
+                            break;
+                        }
+                    }
+                }, 100);
+            }
+            
+            document.getElementById("whatsapp").value = mahasiswa.whatsapp || '';
+            document.getElementById("tujuan").value = "";
+            document.getElementById("tujuan").focus();
+            
+            showToast(`Data ${mahasiswa.nama || mahasiswa.namaLengkap} telah diisi`, "info-circle", "info");
+        }, 300);
+    }
+}
+
+function tutupRiwayat() {
+    document.getElementById("modalRiwayat").style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+// ==================== LOGIN ADMIN ====================
+const ADMIN_CREDENTIALS = {
+    username: 'admin',
+    password: 'admin123'
+};
+
+function bukaLoginAdmin() {
+    document.getElementById("modalLoginAdmin").style.display = "block";
+    document.body.style.overflow = "hidden";
+    document.getElementById("admin_username").focus();
+}
+
+function tutupLoginAdmin() {
+    document.getElementById("modalLoginAdmin").style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+function loginAdmin() {
+    const username = document.getElementById("admin_username").value.trim();
+    const password = document.getElementById("admin_password").value;
+    
+    if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+        showToast("Login berhasil! Selamat datang Admin", "check-circle", "success");
+        tutupLoginAdmin();
+        bukaDashboardAdmin();
+    } else {
+        showCustomAlert("Username atau password salah!", function() {
+            document.getElementById("admin_username").focus();
+        });
+    }
+}
+
+// ==================== MODIFIKASI FUNGSI DASHBOARD ADMIN ====================
+async function bukaDashboardAdmin() {
+    // Ambil data dari MySQL
+    const { kunjungan, mahasiswa } = await ambilDataDariMySQL();
+    
+    const kunjunganList = kunjungan;
+    const mahasiswaList = mahasiswa;
+    
+    const today = new Date().toISOString().split('T')[0];
+    const kunjunganHariIni = kunjunganList.filter(k => k.tanggal_kunjungan === today).length;
+    
+    const bulanIni = new Date().getMonth();
+    const tahunIni = new Date().getFullYear();
+    const kunjunganBulanIni = kunjunganList.filter(k => {
+        const tgl = new Date(k.tanggal_kunjungan);
+        return tgl.getMonth() === bulanIni && tgl.getFullYear() === tahunIni;
+    }).length;
+    
+    const tujuanCount = {};
+    kunjunganList.forEach(k => {
+        tujuanCount[k.tujuan] = (tujuanCount[k.tujuan] || 0) + 1;
+    });
+    
+    const tujuanPopuler = Object.entries(tujuanCount)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5);
+    
+    // HTML untuk dashboard
+    const modalBody = `
+        <div style="padding: 2rem; width: 100%;">
+            <h2 class="text-center mb-4" style="color: var(--primary); font-size: 2.2rem; font-weight: 700;">
+                <i class="fas fa-chart-bar"></i> Admin Dashboard
+            </h2>
+            
+            <!-- Statistik Cards -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2.5rem;">
+                <div style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 1.8rem 1rem; border-radius: 20px; text-align: center;">
+                    <i class="fas fa-users" style="font-size: 2.5rem; margin-bottom: 0.8rem;"></i>
+                    <h3 style="font-size: 2.2rem; margin: 0; color: white;">${mahasiswaList.length}</h3>
+                    <p style="margin: 0.3rem 0 0; font-size: 1rem;">Mahasiswa Terdaftar</p>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, var(--success), #219a52); color: white; padding: 1.8rem 1rem; border-radius: 20px; text-align: center;">
+                    <i class="fas fa-clipboard-list" style="font-size: 2.5rem; margin-bottom: 0.8rem;"></i>
+                    <h3 style="font-size: 2.2rem; margin: 0; color: white;">${kunjunganList.length}</h3>
+                    <p style="margin: 0.3rem 0 0; font-size: 1rem;">Total Kunjungan</p>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, var(--secondary), #e67e22); color: white; padding: 1.8rem 1rem; border-radius: 20px; text-align: center;">
+                    <i class="fas fa-calendar-day" style="font-size: 2.5rem; margin-bottom: 0.8rem;"></i>
+                    <h3 style="font-size: 2.2rem; margin: 0; color: white;">${kunjunganHariIni}</h3>
+                    <p style="margin: 0.3rem 0 0; font-size: 1rem;">Kunjungan Hari Ini</p>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #17a2b8, #138496); color: white; padding: 1.8rem 1rem; border-radius: 20px; text-align: center;">
+                    <i class="fas fa-calendar-alt" style="font-size: 2.5rem; margin-bottom: 0.8rem;"></i>
+                    <h3 style="font-size: 2.2rem; margin: 0; color: white;">${kunjunganBulanIni}</h3>
+                    <p style="margin: 0.3rem 0 0; font-size: 1rem;">Kunjungan Bulan Ini</p>
+                </div>
+            </div>
+            
+            <!-- Konten 2 Kolom -->
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <!-- Kolom Kiri: Top 5 Tujuan -->
+                <div style="background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden;">
+                    <div style="background: var(--primary); color: white; padding: 1.2rem 1.5rem;">
+                        <h4 style="margin: 0;"><i class="fas fa-chart-pie"></i> Top 5 Tujuan Kunjungan</h4>
+                    </div>
+                    <div style="padding: 1rem; max-height: 350px; overflow-y: auto;">
+                        ${tujuanPopuler.length > 0 ? tujuanPopuler.map(([tujuan, count], index) => `
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; border-bottom: 1px solid #e9ecef;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="background: var(--secondary); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        ${index + 1}
+                                    </span>
+                                    <span>${tujuan}</span>
+                                </div>
+                                <span style="background: var(--secondary); color: white; padding: 0.3rem 1rem; border-radius: 50px; font-size: 0.85rem;">
+                                    ${count} kali
+                                </span>
+                            </div>
+                        `).join('') : '<p class="text-center p-3">Belum ada data</p>'}
+                    </div>
+                </div>
+                
+                <!-- Kolom Kanan: Daftar Mahasiswa -->
+                <div style="background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden;">
+                    <div style="background: var(--success); color: white; padding: 1.2rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                        <h4 style="margin: 0;"><i class="fas fa-user-graduate"></i> Daftar Mahasiswa</h4>
+                        <span style="background: rgba(255,255,255,0.2); padding: 0.3rem 1rem; border-radius: 50px;">Total: ${mahasiswaList.length}</span>
+                    </div>
+                    <div style="padding: 0; max-height: 350px; overflow-y: auto;">
+                        ${mahasiswaList.length > 0 ? mahasiswaList.map((m, index) => {
+                            const nim = m.nim || '-';
+                            const nama = m.nama_lengkap || '-';
+                            return `
+                                <div style="padding: 1rem 1.5rem; border-bottom: 1px solid #e9ecef; cursor: pointer;" 
+                                     onclick="lihatDetailMahasiswa('${nim}')">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <strong>${nama}</strong><br>
+                                            <small>${nim}</small>
+                                        </div>
+                                        <span style="background: var(--success); color: white; padding: 0.2rem 0.8rem; border-radius: 50px; font-size: 0.8rem;">
+                                            ${m.total_kunjungan || 0} kunjungan
+                                        </span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('') : '<p class="text-center p-4">Belum ada mahasiswa</p>'}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TOMBOL EXPORT -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0 1rem;">
+                <button class="btn-primary" onclick="exportDataCSV()" style="padding: 1rem; font-size: 1rem; border-radius: 50px;">
+                    <i class="fas fa-file-csv"></i> Export Kunjungan
+                </button>
+                <button class="btn-primary" onclick="exportMahasiswaCSV()" style="padding: 1rem; font-size: 1rem; border-radius: 50px; background: var(--success);">
+                    <i class="fas fa-file-excel"></i> Export Mahasiswa
+                </button>
+                <button class="btn-primary" onclick="exportExcelLengkap()" style="padding: 1rem; font-size: 1rem; border-radius: 50px; background: linear-gradient(135deg, #9b59b6, #8e44ad);">
+                    <i class="fas fa-file-export"></i> Export Lengkap
+                </button>
+            </div>
+            
+            <!-- Tombol Tutup -->
+            <div style="text-align: center; margin-top: 1rem;">
+                <button class="btn-secondary" onclick="tutupSuccessModal()" style="padding: 0.8rem 2rem;">
+                    <i class="fas fa-times"></i> Tutup Dashboard
+                </button>
+            </div>
+        </div>
+    `;
+    
+    // Tampilkan modal
+    const modalSuccess = document.getElementById("modalSuccess");
+    const modalContent = modalSuccess.querySelector(".modal-content");
+    const modalBodyEl = modalSuccess.querySelector(".modal-body");
+    
+    modalContent.style.maxWidth = "1200px";
+    modalContent.style.width = "95%";
+    
+    modalBodyEl.innerHTML = modalBody;
+    modalBodyEl.style.padding = "0";
+    modalBodyEl.style.maxHeight = "90vh";
+    modalBodyEl.style.overflowY = "auto";
+    
+    modalSuccess.style.display = "block";
+    document.body.style.overflow = "hidden";
+}
+
+function lihatDetailMahasiswa(nim) {
+    // Ambil data dari localStorage dulu (karena riwayat masih pakai localStorage)
+    const mahasiswaList = JSON.parse(localStorage.getItem('mahasiswaLab')) || [];
+    const mahasiswa = mahasiswaList.find(m => {
+        const nimMahasiswa = m.nim || m.nimNpm || m.NIM || m.npm || '';
+        return nimMahasiswa.toString() === nim;
+    });
+    
+    if (mahasiswa) {
+        tampilkanRiwayatMahasiswa(mahasiswa);
+    } else {
+        showToast('Data mahasiswa tidak ditemukan', 'exclamation-circle', 'warning');
+    }
+}
+
+function tutupDetailKunjungan() {
+    document.getElementById("modalDetailKunjungan").style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+// ==================== EXPORT FUNCTIONS - VERSI SEDERHANA ====================
+
+// Fungsi download CSV
+function downloadCSV(csv, filename) {
+    try {
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        
+        link.href = url;
+        link.download = filename;
+        link.style.display = 'none';
+        
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        
+        return true;
+    } catch (error) {
+        console.error('Error download:', error);
+        alert('Gagal download: ' + error.message);
+        return false;
+    }
+}
+
+// EXPORT KUNJUNGAN
+function exportDataCSV() {
+    const kunjunganList = JSON.parse(localStorage.getItem('kunjunganLab')) || [];
+    
+    if (kunjunganList.length === 0) {
+        showCustomAlert('Belum ada data kunjungan untuk diexport!', function() {});
+        return;
+    }
+
+    try {
+        const rows = [];
+        rows.push(['NO', 'TANGGAL', 'NAMA', 'NIM', 'INSTANSI', 'PRODI', 'TUJUAN', 'PETUGAS']);
+        
+        kunjunganList.forEach((item, index) => {
+            rows.push([
+                index + 1,
+                item.tanggal || '-',
+                item.namaLengkap || '-',
+                item.nimNpm || '-',
+                item.instansi || '-',
+                item.programStudi || '-',
+                item.tujuan || '-',
+                item.petugas || '-'
+            ]);
+        });
+        
+        let csvContent = '';
+        rows.forEach(row => {
+            csvContent += row.join(',') + '\n';
+        });
+        
+        const filename = 'kunjungan_lab_' + new Date().getTime() + '.csv';
+        downloadCSV(csvContent, filename);
+        showToast('Export data kunjungan berhasil!', 'file-csv', 'success');
+        
+    } catch (error) {
+        console.error('Error export:', error);
+        showCustomAlert('Gagal export: ' + error.message, function() {});
+    }
+}
+
+// EXPORT MAHASISWA
+function exportMahasiswaCSV() {
+    const mahasiswaList = JSON.parse(localStorage.getItem('mahasiswaLab')) || [];
+    
+    if (mahasiswaList.length === 0) {
+        showCustomAlert('Belum ada data mahasiswa untuk diexport!', function() {});
+        return;
+    }
+
+    try {
+        const rows = [];
+        rows.push(['NO', 'NIM', 'NAMA', 'INSTANSI', 'PRODI', 'FAKULTAS', 'WA', 'TOTAL KUNJUNGAN']);
+        
+        mahasiswaList.forEach((item, index) => {
+            const totalKunj = item.totalKunjungan || (item.riwayatKunjungan ? item.riwayatKunjungan.length : 0);
+            
+            rows.push([
+                index + 1,
+                item.nim || item.nimNpm || '-',
+                item.nama || item.namaLengkap || '-',
+                item.instansi || '-',
+                item.programStudi || item.prodi || '-',
+                item.fakultas || '-',
+                item.whatsapp || '-',
+                totalKunj
+            ]);
+        });
+        
+        let csvContent = '';
+        rows.forEach(row => {
+            csvContent += row.join(',') + '\n';
+        });
+        
+        const filename = 'mahasiswa_lab_' + new Date().getTime() + '.csv';
+        downloadCSV(csvContent, filename);
+        showToast('Export data mahasiswa berhasil!', 'file-excel', 'success');
+        
+    } catch (error) {
+        console.error('Error export:', error);
+        showCustomAlert('Gagal export: ' + error.message, function() {});
+    }
+}
+
+// EXPORT LENGKAP
+function exportExcelLengkap() {
+    const kunjunganList = JSON.parse(localStorage.getItem('kunjunganLab')) || [];
+    const mahasiswaList = JSON.parse(localStorage.getItem('mahasiswaLab')) || [];
+    
+    if (kunjunganList.length === 0 && mahasiswaList.length === 0) {
+        showCustomAlert('Tidak ada data untuk diexport!', function() {});
+        return;
+    }
+    
+    try {
+        let csvContent = '';
+        
+        csvContent += '=== DATA KUNJUNGAN ===\n';
+        csvContent += 'NO,TANGGAL,NAMA,NIM,INSTANSI,PRODI,TUJUAN,PETUGAS\n';
+        
+        kunjunganList.forEach((item, index) => {
+            csvContent += [
+                index + 1,
+                item.tanggal || '-',
+                item.namaLengkap || '-',
+                item.nimNpm || '-',
+                item.instansi || '-',
+                item.programStudi || '-',
+                item.tujuan || '-',
+                item.petugas || '-'
+            ].join(',') + '\n';
+        });
+        
+        csvContent += '\n\n';
+        
+        csvContent += '=== DATA MAHASISWA ===\n';
+        csvContent += 'NO,NIM,NAMA,INSTANSI,PRODI,FAKULTAS,WA,TOTAL KUNJUNGAN\n';
+        
+        mahasiswaList.forEach((item, index) => {
+            const totalKunj = item.totalKunjungan || (item.riwayatKunjungan ? item.riwayatKunjungan.length : 0);
+            
+            csvContent += [
+                index + 1,
+                item.nim || item.nimNpm || '-',
+                item.nama || item.namaLengkap || '-',
+                item.instansi || '-',
+                item.programStudi || item.prodi || '-',
+                item.fakultas || '-',
+                item.whatsapp || '-',
+                totalKunj
+            ].join(',') + '\n';
+        });
+        
+        const filename = 'laporan_lengkap_' + new Date().getTime() + '.csv';
+        downloadCSV(csvContent, filename);
+        showToast('Export lengkap berhasil!', 'file-export', 'success');
+        
+    } catch (error) {
+        console.error('Error:', error);
+        showCustomAlert('Gagal export: ' + error.message, function() {});
+    }
+}
+
+// ==================== CUSTOM ALERT FUNCTIONS ====================
+let customAlertCallback = null;
+
+function showCustomAlert(message, onConfirm) {
+    const modal = document.getElementById("customAlertModal");
+    const messageEl = document.getElementById("customAlertMessage");
+    const confirmBtn = document.getElementById("customAlertConfirm");
+    
+    messageEl.innerHTML = message;
+    customAlertCallback = onConfirm;
+    
+    confirmBtn.onclick = function() {
+        if (customAlertCallback) {
+            customAlertCallback();
+        }
+        tutupCustomAlert();
+    };
+    
+    modal.style.display = "block";
+    document.body.style.overflow = "hidden";
+}
+
+function tutupCustomAlert() {
+    document.getElementById("customAlertModal").style.display = "none";
+    document.body.style.overflow = "auto";
+    customAlertCallback = null;
+}
+
+// ==================== TOAST NOTIFICATION ====================
+function showToast(message, icon = 'check-circle', type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    
+    let bgColor = 'var(--success)';
+    if (type === 'error') bgColor = 'var(--danger)';
+    if (type === 'warning') bgColor = '#f39c12';
+    if (type === 'info') bgColor = '#17a2b8';
+    
+    toast.style.background = `linear-gradient(135deg, ${bgColor}, ${bgColor}dd)`;
+    toast.innerHTML = `<i class="fas fa-${icon}"></i> ${message}`;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.style.animation = 'slideInRight 0.3s ease reverse, fadeOut 0.3s ease forwards';
+        setTimeout(() => {
+            if (document.body.contains(toast)) {
+                document.body.removeChild(toast);
+            }
+        }, 300);
+    }, 3000);
+}
+
+// ==================== RESET FORM ====================
+function resetForm() {
+    document.getElementById("kunjunganForm").reset();
+    setTodayDate();
+    showToast("Form telah direset", "undo", "info");
+}
+
+// ==================== DEBUG FUNCTIONS ====================
+function cekDataTersimpan() {
+    const mahasiswaList = JSON.parse(localStorage.getItem('mahasiswaLab')) || [];
+    const kunjunganList = JSON.parse(localStorage.getItem('kunjunganLab')) || [];
+    
+    showCustomAlert(
+        `Data Tersimpan:<br>` +
+        `- Mahasiswa: ${mahasiswaList.length} orang<br>` +
+        `- Kunjungan: ${kunjunganList.length} kali`,
+        function() {
+            console.log('Detail:', { mahasiswa: mahasiswaList, kunjungan: kunjunganList });
+        }
+    );
+}
+
+function resetDataMahasiswa() {
+    showCustomAlert(
+        "Hapus SEMUA data mahasiswa?",
+        function() {
+            localStorage.removeItem('mahasiswaLab');
+            showToast("Data mahasiswa telah direset", "trash-alt", "warning");
+        }
+    );
+}
+
+// Ekspos fungsi ke window
+window.cekDataTersimpan = cekDataTersimpan;
+window.resetDataMahasiswa = resetDataMahasiswa;
+window.lihatSemuaRekomendasi = function() {
+    const rekomendasi = JSON.parse(localStorage.getItem('rekomendasiTujuanLab')) || [];
+    showCustomAlert(`Total rekomendasi: ${rekomendasi.length}`, function() {
+        console.log('Rekomendasi:', rekomendasi);
+    });
+};
+</script>
+
+</body>
+</html>
